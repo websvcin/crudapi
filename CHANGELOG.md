@@ -27,6 +27,36 @@ the first public release rather than listing every individual build.
   freshly-provisioned MySQL store during first-run setup. **Breaking**: the old page routes above
   are gone — see the [docs site](https://websvcin.github.io/crudapi/admin-console/) for where each
   capability moved to.
+- **Delete-impact preview and cascading delete** (`WebSvc.CrudAdmin` 2.1.31 / `WebSvc.SqlConnector`
+  1.0.19): before deleting a row, see what else goes with it across every linked table (counts,
+  visible samples, and whether each link cascades, sets null, or blocks the delete) — then, if you
+  choose, delete the whole tree in one all-or-nothing transaction instead of hitting a foreign-key
+  error on the first blocked child.
+- **Row policies: per-person lookups** (`WebSvc.CrudAdmin` 2.1.31): a row rule's value can now be
+  "whoever is signed in right now," read from any attribute their own sign-in carries (not just
+  their raw identity), or looked up live in a different table — e.g. "only the rows for my own
+  region," where "my region" lives on an employees row matched by email, not on the token itself.
+  See [Row policies](https://websvcin.github.io/crudapi/features/row-policies.html).
+- **AI credits** (`WebSvc.CrudAdmin` 2.1.31): each AI-assisted Generate Config call, and each
+  "build an app from an idea" schema draft, spends one credit from a per-workspace balance a
+  platform admin grants — out of credits, generation still succeeds with plain ungrouped names
+  instead of failing outright.
+- **Workspace Developer Keys can mint their own tokens**: a `Tokens`-capable key now calls
+  `POST /api/tenant/jwt/issue` directly for a short-lived access token, no separate issuance key
+  needed.
+- **DbManagement integration** (`WebSvc.CrudAdmin` 2.1.8+): a workspace can link its own external
+  DbManagement account for managed-database provisioning instead of only the platform's shared one.
+- **LoginLink**: role changes now sync into LoginLink automatically; a database can be bound to one
+  LoginLink app so its tokens see only that app's roles; outbound webhooks for role/database/config
+  events, with HMAC-signed delivery and a readable delivery log.
+- **Per-tenant performance knobs**: batch-read size/concurrency and an opt-in read cache, each with
+  a platform default and a per-tenant override.
+- **Dashboard config v2**: stable ids, a fixed icon/color vocabulary, and merge-on-regenerate so
+  hand-edits to a generated dashboard config survive a later regenerate instead of being silently
+  overwritten; save/history/restore are now reachable from the data API itself, not only the Config
+  Visualizer. See [Dashboard config v2](https://websvcin.github.io/crudapi/features/dashboard-config-v2.html).
+- **Resolved actor names**: the tenant console's Usage and Activity tabs, and the platform admin's
+  Audit Logs, now show a real name instead of a raw credential id wherever one can be resolved.
 - **Unregister a tenant database** (`WebSvc.CrudAdmin` 2.0.1): a database can now be removed from
   a workspace's own registry — CORS origins, row policies, rate limits and cached config state go
   with it — without the underlying database ever being touched.
