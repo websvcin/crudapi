@@ -37,9 +37,10 @@ testing a credential change in another tab).
 ## The table
 
 Each row: timestamp, event type, severity badge, actor (who did it), resource (what it touched), outcome
-badge, and a details column for anything event-specific. Less critical columns (IP, action detail, actor,
-severity) progressively hide on narrower screens so the table stays usable without horizontal scrolling on
-a laptop.
+badge, and a details column for anything event-specific. The actor shows a real name where one resolves
+(across any tenant, not just the one the row belongs to) — the raw credential id otherwise. Less critical
+columns (IP, action detail, actor, severity) progressively hide on narrower screens so the table stays
+usable without horizontal scrolling on a laptop.
 
 ## What gets logged
 

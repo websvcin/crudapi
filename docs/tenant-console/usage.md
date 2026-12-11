@@ -26,7 +26,9 @@ click one to filter everything below it to just that type.
 ## By user
 
 Per-user request counts (for JWT/LoginLink traffic specifically, since that's the credential type tied to
-an actual person) — click a user to see only their calls in the sections below.
+an actual person) — click a user to see only their calls in the sections below. Shown by their real name
+where one is known (a `jwt_users` record with a display name or email); otherwise the raw subject value,
+never a blank row.
 
 ## Endpoints
 

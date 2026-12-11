@@ -39,6 +39,7 @@ with a banner counting how many are waiting, so none get missed below the fold.
 | **👁 Support view** | Open a read-only, 30-minute view of the tenant's own console, logged with a reason. |
 | **🔑 Console key** | Issue a console-only sign-in credential for this tenant's administrator. |
 | **🗄 Databases** | Configure managed-database limits and provisioning mode. |
+| **🧠 AI credits** | Add to or set this tenant's AI-credit balance; view its ledger. |
 | **🔑 Access** | Jump to [Access model](access-model.html), pre-filtered to this tenant's guardrail exception. |
 | **Delete** | Permanently remove the tenant record (only once it holds nothing — see below). |
 
@@ -121,6 +122,22 @@ buttons. Approving genuinely calls out to the real provisioning account (Plesk, 
 you control) — it can take a few seconds, and the button shows a spinner rather than appearing frozen. A
 request that was approved but failed to actually provision (a name collision, an unreachable account) stays
 visible with the error and a **Retry** button, rather than silently vanishing into the audit log.
+
+## AI credits
+
+Every workspace starts with **0 AI credits** — the platform admin grants them, there's no automatic reset,
+and a balance never expires. A credit is spent once per [Generate Config](../features/generate-config-dashboards.html)
+call that actually reaches the AI (never once per retry inside the same generate — a retry caused by the
+provider, not the caller, is free), and once per "build an app from an idea" schema draft. If a spent-for
+call still fails outright, the credit is refunded automatically.
+
+The **🧠 AI credits** button opens a modal showing the current left/used totals and a ledger of every
+change (added, set, spent, refunded — who, when, by how much). **Add** tops up the balance; **Set** replaces
+it outright. The tenant sees its own left/used totals (read-only) on its own Workspace page — only a
+platform admin can change the number, here.
+
+See [Generate Config & dashboards](../features/generate-config-dashboards.html#ai-credits) for what happens
+when a workspace runs out (it still generates a file — plain, ungrouped names, no AI — rather than failing).
 
 ## Deleting a tenant
 

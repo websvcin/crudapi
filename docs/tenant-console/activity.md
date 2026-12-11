@@ -29,7 +29,9 @@ Everything that happened in your workspace. Other workspaces never appear here.
 
 ## The table
 
-When, who, what, and the result for every logged event.
+When, who, what, and the result for every logged event. **Who** shows a real name when one can be resolved
+(an app-login person's display name/email, or an API key/Basic login's own given name) — the raw
+credential id otherwise, never left blank. The exported CSV uses the same resolved name.
 
 ## Platform support view entries
 

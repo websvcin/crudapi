@@ -77,9 +77,10 @@ This is where you actually decide what tenants may do with their own workspace, 
 
 **Default for every tenant** — a form with three independent choices:
 
-1. **Roles a tenant may hand out** — a checkbox per built-in role. Reader/Writer/Editor are on by default;
-   Database admin and Owner are off (each marked "needs your approval" until you turn them on), and Owner
-   additionally shows a standing warning explaining it's full control of that tenant's own databases.
+1. **Roles a tenant may hand out** — a checkbox per built-in role. Reader/Writer/Editor/Database admin are
+   on by default; only Owner is off (marked "needs your approval" until you turn it on), with a standing
+   warning that it's full control of that tenant's own databases. A tenant whose own exception was saved
+   before Database admin moved to the default can be caught up with one click from this same page.
 2. **Where a tenant may grant access** — either "Chosen databases only" (default — every key must list its
    databases) or "Also all of its own databases" (adds an "All my databases" choice when a tenant creates a
    key; such a key automatically reaches every database that tenant owns, including ones added later, and

@@ -59,6 +59,21 @@ Open editor** on a database, through the same signed single-sign-on handoff patt
 [rate limiting](rate-limiting.html). Lets you adjust the generated structure by hand without editing raw
 JSON directly.
 
+## AI credits
+
+Each AI-grouping call above spends one of the workspace's [AI credits](../admin-console/tenants.html#ai-credits)
+(platform-admin-granted, default 0, no automatic reset) — spent once per generate that actually reaches the
+AI, never once per retry. Out of credits, or the AI isn't configured at all? Generate still succeeds: it
+falls back to plain, ungrouped names and a safe default icon instead of failing the whole call, and the
+response says so (`ai: "skipped"`, with a reason). A failed AI call after a credit was spent refunds it.
+
+## Newer config vocabulary (v2), merge-on-regenerate, and version history
+
+A newer, richer config shape (stable ids, a fixed icon/color vocabulary, real per-field types, versioned
+save/history/restore reachable from the data API itself) layers on top of everything above without changing
+how you trigger generation. See [Dashboard config v2](dashboard-config-v2.html) for the full shape and what
+survives a regenerate.
+
 ## Publishing
 
 If [GitHub integration](../admin-console/settings.html#github) is configured, the generated config is also
