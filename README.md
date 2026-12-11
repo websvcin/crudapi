@@ -38,7 +38,7 @@ Open **http://localhost:8080/setup** — there's no default login; this creates 
 |---|---|
 | ⚡ **Zero-config CRUD** | Register a MySQL database → every table becomes a REST endpoint |
 | 🔐 **IAM built in** | Users, roles, permissions, row-level policies, audit |
-| 🔑 **3 auth modes** | API Key / Basic Auth / JWT — switch per credential |
+| 🔑 **4 auth modes** | API Key / Basic Auth / JWT / LoginLink — switch per credential |
 | 🚦 **Rate limiting** | Per-credential, per-IP, and global limits, plus tenant-wide daily/monthly/custom quotas that auto-reset |
 | 📥 **Bulk CSV import** | Streaming, foreign-key resolution, enum validation, error CSV |
 | 🌐 **Multi-tenant** | Host many databases; per-database CORS & credentials; a self-service Tenant Portal |
@@ -82,12 +82,14 @@ Once the app is running:
 - **Docker:** `docker pull ghcr.io/websvcin/crudapi:latest`
 - **Docker Hub:** `docker pull websvcin/crudapi:latest`
 - **ZIP (.NET binaries):** https://github.com/websvcin/crudapi/releases/latest
-- **Source code:** Private — contact us for licensing
+- **Application source code:** Private — contact us for licensing
 
 ---
 
 ## 📜 License
 
-[MIT](LICENSE) © websvcin
+This repository (docs, deployment scripts, this README) is [MIT](LICENSE) © websvcin. The CrudApi
+application itself — the binaries you download or pull above — is proprietary; see "Download" above for
+licensing.
 
 Built with .NET 8, MySQL, SQLite, Docker.
